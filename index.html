@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensaje Urgente del Polo Norte 🎅❄️</title>
+  <!-- Google Fonts para tipografía navideña y elegante -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Canvas para la simulación de nieve en segundo plano -->
+  <canvas id="snow-canvas"></canvas>
+
+  <main class="container">
+    <!-- Encabezado / Título principal -->
+    <header class="header">
+      <span class="badge-expediente">📜 EXPEDIENTE: #ANA-NAVIDAD-2026</span>
+      <h1 class="title">Comunicado Oficial del Polo Norte</h1>
+      <p class="subtitle">Mensaje exclusivo y prioritario para <strong>Ana</strong></p>
+    </header>
+
+    <!-- Escenario del Sobre e Interacción -->
+    <section class="envelope-wrapper" id="envelope-wrapper">
+      <div class="envelope" id="envelope">
+        <!-- Solapa del sobre -->
+        <div class="flap top-flap"></div>
+        <div class="pocket"></div>
+        
+        <!-- Sello de cera interactivo -->
+        <div class="wax-seal" id="wax-seal">
+          <span class="seal-icon">🎅</span>
+        </div>
+
+        <!-- Frente del sobre -->
+        <div class="envelope-front-details">
+          <div class="stamp">
+            <span class="stamp-icon">🎄</span>
+            <span class="stamp-text">POLO NORTE</span>
+          </div>
+          <div class="recipient">
+            <p class="to-label">Para:</p>
+            <p class="to-name">Ana</p>
+            <p class="to-address">La mejor cuñada del mundo 🌟</p>
+          </div>
+        </div>
+
+        <!-- Carta deslizable dentro del sobre -->
+        <article class="letter" id="letter">
+          <div class="letter-header">
+            <div class="letter-stamp">CONFIDENCIAL ❄️</div>
+            <h2>¡Hola, querida Ana!</h2>
+          </div>
+
+          <div class="letter-body">
+            <p class="intro">
+              Te escribo directamente desde el taller central del Polo Norte porque tenemos una <strong>noticia de máxima urgencia</strong> (y un pequeño imprevisto festivo)...
+            </p>
+
+            <div class="alert-box">
+              <span class="alert-icon">🚨</span>
+              <div>
+                <strong>¡ALERTA EN EL TALLER!</strong>
+                <p>El <strong>Grinch</strong> (sí, el verde despeinado de siempre) ha entrado sigilosamente anoche y <strong>ha robado tus regalos de Navidad</strong>.</p>
+              </div>
+            </div>
+
+            <p>
+              ¡Pero que no cunda el pánico! <strong>Papá Noel ya está en marcha.</strong> 🛷💨
+            </p>
+            <p>
+              He ajustado los propulsores del trineo, Rodolfo tiene la nariz echando chispas a máxima potencia y los elfos de élite están armados con bolas de nieve de combate.
+            </p>
+            <p>
+              Estamos atravesando la ventisca a 500 km/h cazando al Grinch para recuperar tus regalos cuanto antes. ¡Prometo que los rescataremos sanos y salvos!
+            </p>
+
+            <!-- Widget interactivo de seguimiento del Grinch -->
+            <div class="tracker-card">
+              <div class="tracker-header">
+                <span class="pulse-dot"></span>
+                <strong>Rastreador de la Misión en Vivo</strong>
+              </div>
+              <div class="tracker-status" id="tracker-status">
+                📍 <em>Papá Noel persiguiendo al Grinch cerca de las montañas heladas...</em>
+              </div>
+              <button type="button" class="btn-secondary" id="btn-update-tracker">
+                🔄 Actualizar estado de la persecución
+              </button>
+            </div>
+
+            <p class="funny-note">
+              Así que ten un poco de paciencia, disfruta de las fiestas, come mucho turrón y mantén esa gran sonrisa. ¡Tus regalos van en camino con una dosis extra de aventura!
+            </p>
+          </div>
+
+          <footer class="letter-footer">
+            <p class="signature-place">Desde el Polo Norte, con todo nuestro cariño y risas:</p>
+            <p class="signature-name">Papá Noel 🎅</p>
+            <p class="signature-sub"><em>(y el Escuadrón Elfo de Rescate Navideño)</em></p>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Botón principal de apertura -->
+      <div class="actions">
+        <button type="button" class="btn-open" id="btn-open">
+          <span class="btn-icon">✉️</span>
+          <span class="btn-text">Abrir carta</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+      <p>Hecho con ❤️ y humor navideño para Ana | Feliz Navidad 🎄✨</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

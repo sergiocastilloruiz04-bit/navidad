@@ -1,0 +1,547 @@
+/* ==========================================================================
+   Estilos Navideños - Carta para Ana
+   ========================================================================== */
+
+:root {
+  --color-bg-dark: #0a1128;
+  --color-bg-gradient-start: #1c0a27;
+  --color-bg-gradient-end: #09203f;
+  --color-santa-red: #c0392b;
+  --color-santa-red-dark: #8e1b10;
+  --color-gold: #f39c12;
+  --color-gold-light: #f1c40f;
+  --color-gold-foil: #d4af37;
+  --color-holly-green: #1e824c;
+  --color-parchment: #fdfbf7;
+  --color-parchment-border: #e6d7b8;
+  --color-text-dark: #2c3e50;
+  --color-text-muted: #666666;
+  --shadow-envelope: 0 15px 35px rgba(0, 0, 0, 0.4);
+  --shadow-letter: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --font-title: 'Cinzel', serif;
+  --font-handwriting: 'Dancing Script', cursive;
+  --font-body: 'Poppins', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, var(--color-bg-gradient-start), var(--color-bg-gradient-end));
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: hidden;
+  padding: 20px 15px 40px;
+  position: relative;
+}
+
+/* Canvas de nieve de fondo */
+#snow-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Contenedor Principal */
+.container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.badge-expediente {
+  display: inline-block;
+  background: rgba(243, 156, 18, 0.2);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold-light);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: Clamp(1.6rem, 5vw, 2.4rem);
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(243, 156, 18, 0.5);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: Clamp(0.95rem, 3vw, 1.1rem);
+  color: #e0e0e0;
+}
+
+.subtitle strong {
+  color: var(--color-gold-light);
+}
+
+/* Wrapper del sobre */
+.envelope-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1000px;
+}
+
+.envelope {
+  width: 100%;
+  max-width: 520px;
+  min-height: 320px;
+  background-color: var(--color-santa-red);
+  background-image: radial-gradient(circle at 50% 50%, var(--color-santa-red), var(--color-santa-red-dark));
+  border-radius: 12px;
+  box-shadow: var(--shadow-envelope);
+  position: relative;
+  border: 3px solid var(--color-gold-foil);
+  transition: transform 0.6s ease, height 0.6s ease;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+/* Solapa del sobre */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  background-color: var(--color-santa-red-dark);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 5;
+  border-top: 2px solid var(--color-gold-foil);
+}
+
+.pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(to top, var(--color-santa-red-dark), var(--color-santa-red));
+  clip-path: polygon(0 100%, 100% 100%, 100% 0, 50% 50%, 0 0);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Detalles frontales del sobre */
+.envelope-front-details {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.stamp {
+  align-self: flex-end;
+  border: 2px dashed var(--color-gold-light);
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: rotate(4deg);
+}
+
+.stamp-icon {
+  font-size: 1.5rem;
+}
+
+.stamp-text {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-gold-light);
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.recipient {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-text-dark);
+  padding: 14px 20px;
+  border-radius: 8px;
+  max-width: 280px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border-left: 5px solid var(--color-santa-red);
+}
+
+.to-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.to-name {
+  font-family: var(--font-handwriting);
+  font-size: 2rem;
+  color: var(--color-santa-red-dark);
+  line-height: 1.1;
+}
+
+.to-address {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* Sello de Cera */
+.wax-seal {
+  position: absolute;
+  top: 135px;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  width: 65px;
+  height: 65px;
+  background: radial-gradient(circle at 30% 30%, #e74c3c, #900c3f);
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 6;
+  cursor: pointer;
+  border: 2px solid var(--color-gold);
+  transition: transform 0.3s ease, opacity 0.4s ease;
+}
+
+.wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.seal-icon {
+  font-size: 2rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+/* La carta deslizable dentro del sobre */
+.letter {
+  background-color: var(--color-parchment);
+  background-image: 
+    radial-gradient(var(--color-parchment-border) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--color-text-dark);
+  width: 92%;
+  margin: 0 auto;
+  border-radius: 10px;
+  padding: 30px 25px;
+  box-shadow: var(--shadow-letter);
+  border: 2px solid var(--color-gold-foil);
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(120px) scale(0.95);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+  pointer-events: none;
+}
+
+/* Estado ABIERTO del sobre y la carta */
+.envelope-wrapper.open .envelope {
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+  min-height: auto;
+}
+
+.envelope-wrapper.open .top-flap {
+  transform: rotateX(180deg);
+  opacity: 0;
+}
+
+.envelope-wrapper.open .wax-seal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope-wrapper.open .envelope-front-details,
+.envelope-wrapper.open .pocket {
+  opacity: 0;
+  pointer-events: none;
+  display: none;
+}
+
+.envelope-wrapper.open .letter {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Estilos internos de la carta */
+.letter-header {
+  border-bottom: 2px dashed var(--color-gold-foil);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.letter-stamp {
+  display: inline-block;
+  background: var(--color-santa-red);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.letter-header h2 {
+  font-family: var(--font-handwriting);
+  font-size: 2.6rem;
+  color: var(--color-santa-red-dark);
+}
+
+.letter-body {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #333333;
+}
+
+.letter-body p {
+  margin-bottom: 15px;
+}
+
+/* Caja de alerta del Grinch */
+.alert-box {
+  background: #fff5f5;
+  border-left: 5px solid var(--color-santa-red);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 20px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 4px 12px rgba(192, 57, 43, 0.1);
+}
+
+.alert-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.alert-box strong {
+  color: var(--color-santa-red-dark);
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+}
+
+.alert-box p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+/* Widget Rastreador */
+.tracker-card {
+  background: #f4f9f4;
+  border: 1px solid #c2e0c6;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 22px 0;
+  text-align: center;
+}
+
+.tracker-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-holly-green);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #27ae60;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(39, 174, 96, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+}
+
+.tracker-status {
+  font-size: 0.95rem;
+  color: #2d5a27;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  background: #ffffff;
+  border-radius: 6px;
+  border: 1px dashed #a5d6a7;
+  margin-bottom: 12px;
+}
+
+.btn-secondary {
+  background: var(--color-holly-green);
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-secondary:hover {
+  background: #145a32;
+  transform: translateY(-1px);
+}
+
+.funny-note {
+  font-style: italic;
+  color: #555555;
+  background: rgba(241, 196, 15, 0.15);
+  padding: 12px 16px;
+  border-radius: 6px;
+  border-left: 3px solid var(--color-gold);
+}
+
+/* Firma */
+.letter-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-parchment-border);
+  text-align: right;
+}
+
+.signature-place {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.signature-name {
+  font-family: var(--font-handwriting);
+  font-size: 2.2rem;
+  color: var(--color-santa-red-dark);
+  line-height: 1.2;
+}
+
+.signature-sub {
+  font-size: 0.8rem;
+  color: #777777;
+}
+
+/* Botón de apertura */
+.actions {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.btn-open {
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+  color: #333333;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(241, 196, 15, 0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  animation: bounce-subtle 2s infinite;
+}
+
+.btn-open:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(241, 196, 15, 0.6);
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  color: #ffffff;
+}
+
+.envelope-wrapper.open .btn-open {
+  display: none;
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Pie de página */
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Media Queries para Responsive en dispositivos móviles */
+@media (max-width: 480px) {
+  body {
+    padding: 12px 10px 30px;
+  }
+  
+  .envelope {
+    min-height: 280px;
+  }
+
+  .letter {
+    padding: 20px 16px;
+    width: 96%;
+  }
+
+  .letter-header h2 {
+    font-size: 2.1rem;
+  }
+
+  .to-name {
+    font-size: 1.6rem;
+  }
+
+  .btn-open {
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+}
